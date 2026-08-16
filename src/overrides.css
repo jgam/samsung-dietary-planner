@@ -1,0 +1,9 @@
+/* Keep four-digit meal limits legible in the compact control row. */
+.limits input { width: 56px; }
+.limits label { grid-template-columns: auto 56px auto; }
+
+@media (max-width: 800px) {
+  .controls { grid-template-columns: minmax(0, 1fr); }
+  .controls > * { min-width: 0; }
+  .field select, .field input { width: 100%; }
+}
