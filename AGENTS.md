@@ -16,6 +16,10 @@ These instructions apply to every code change in this repository. Treat implemen
 - Unit-test project:
   - Follow `/Users/jimmygam/Documents/Codex/2026-08-06/d/outputs/unit-test/skills/write-unit-tests/SKILL.md`.
   - Follow its reporting contract at `/Users/jimmygam/Documents/Codex/2026-08-06/d/outputs/unit-test/skills/write-unit-tests/references/test-run-reporting.md`.
+- Notification destinations:
+  - Send every consolidated unified-workflow result to the personal Slack workspace channel `#samsung-monitoring-system` (channel ID `C0A10HA24M9`) using the connected Slack capability.
+  - Send the same result by email to `jgam@alumni.nd.edu` using the connected Gmail capability.
+  - These notifications are required for passing, failing, and partially blocked workflow runs; do not limit them to coverage failures.
 
 If a required personal plugin or skill is unavailable in the active Codex session, do not silently skip it or claim it ran. Complete safe work that does not depend on it, then report the missing capability as a blocker to the unified definition of done.
 
@@ -37,7 +41,7 @@ If a required personal plugin or skill is unavailable in the active Codex sessio
    - Put executable tests in this target repository's established test directories so they run with this repository; use the unit-test project as the governing skill and reporting contract, not as a disconnected copy of the tests.
    - Run the narrow test command first, then the full affected suite with coverage.
    - Require lines, branches, functions, and statements to each be strictly greater than 90% whenever reported. Missing required coverage data or any metric at or below 90% fails the gate.
-   - When the coverage gate fails, send the alert required by the unit-test skill through the configured Slack or email integration. If no destination is configured, report that alert delivery could not be completed.
+   - When the coverage gate fails, include the failure prominently in both required notifications defined below.
 
 4. **Run the ISMS-P review**
    - Always run secure-coding clauses 2.8.1 and 2.8.2 across all seven KISA categories.
@@ -60,12 +64,20 @@ If a required personal plugin or skill is unavailable in the active Codex sessio
    - Use a safely generated temporary JSON file and remove it after delivery.
    - Treat a non-2xx response as a reporting failure. Show the response, preserve enough normalized data for retry, and do not retry when duplicate-submission behavior is unknown without user approval.
 
-7. **Definition of done and handoff**
+7. **Send consolidated workflow notifications**
+   - After the test-run and vulnerability-dashboard submissions finish, send one concise consolidated result to Slack channel `#samsung-monitoring-system` (`C0A10HA24M9`) and one email with the same material facts to `jgam@alumni.nd.edu`.
+   - Include the repository and branch or PR, commit SHA when available, build/lint/type-check outcomes, test totals, coverage by metric, monitoring test-run ID or reporting error, ISMS-P finding counts and severities, vulnerability finding counts and dashboard IDs or reporting errors, and all blockers or remaining risks.
+   - Clearly label intentionally vulnerable training code and state that it must not be deployed.
+   - Do not include credentials, access tokens, raw personal data, exploit payloads, or other sensitive values in either notification.
+   - Verify each delivery from the Slack message link and the Gmail send result. If either delivery fails or its connector is unavailable, report the exact failed destination and error; do not claim the unified workflow is complete.
+
+8. **Definition of done and handoff**
    - The requested behavior is implemented and relevant build/type/lint checks pass.
    - Unit tests are present, deterministic, passing where expected, and all available coverage metrics are strictly above 90%.
    - The completed test run was accepted by `/api/test-runs`.
    - Required ISMS-P reviews ran and every finding has an auditable remediation and re-verification record.
    - The appropriate security scan was finalized and every validated vulnerability was accepted by `/api/vulnerabilities`.
-   - The final response states files changed, commands and outcomes, coverage by metric, ISMS-P results, vulnerability scan/reporting results, test-run reporting result, alert status when applicable, and any blocker or remaining risk.
+   - The consolidated results were delivered to both `#samsung-monitoring-system` and `jgam@alumni.nd.edu` and each delivery was verified.
+   - The final response states files changed, commands and outcomes, coverage by metric, ISMS-P results, vulnerability scan/reporting results, test-run reporting result, both notification delivery results, and any blocker or remaining risk.
 
 Never describe the unified workflow as complete when one of these gates was skipped, unavailable, failed, or could not be reported.
